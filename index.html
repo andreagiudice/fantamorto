@@ -3,78 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fantamorto Roma 2025</title>
+<title>Fantamorto</title>
 <style>
-:root{box-sizing:border-box;color-scheme:light;--page:#f2f5f1;--surface:#fff;--ink:#1d2925;--muted:#62716a;--line:#d6dfd9;--red:#a73531;--red-dark:#832923;--gold:#a77b14;--green:#316955}
+:root{box-sizing:border-box;color-scheme:dark;--page:#4d247f;--surface:#5c328c;--ink:#fff;--muted:#e0d4ed;--line:#9a78b8;--red:#fff;--red-dark:#e7d9f3;--gold:#f3d87c;--green:#c0e8d1}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:960px;min-height:100vh;padding:22px 16px 14px;background:radial-gradient(ellipse at 50% 0%,rgba(167,53,49,.09),transparent 42%),var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;line-height:1.1;margin:.1em 0 .16em;text-align:center;font-weight:700}
-.tagline{text-align:center;color:var(--muted);font-size:.78rem;margin-bottom:22px;text-transform:uppercase}
-h2{font-size:1.08rem;margin:1.4em 0 .5em}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
-input,select,button{font:inherit;min-height:44px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-input,select{width:100%;margin:4px 0}
-input:disabled{opacity:.72;cursor:not-allowed;background:#edf2ee}
-button{cursor:pointer;background:var(--red);color:#fff;border-color:var(--red);font-weight:650}
-button:hover{background:var(--red-dark);border-color:var(--red-dark)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(49,105,85,.35);outline-offset:2px}
-button.sec{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:550;padding:6px 10px;font-size:.82rem}
-button.sec:hover{background:#edf2ee;color:var(--ink)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1 1 130px}
-.role{border-radius:8px;padding:10px 12px;margin:8px 0;border:2px solid;color:#2b2233}
-.role h3{margin:0 0 2px;font-size:.8rem;text-transform:uppercase}
-.role .cond{font-size:.72rem;opacity:.7}
-.pick{margin-top:6px;font-weight:600}
-.dead{text-decoration:line-through;opacity:.65}
-.tag{font-size:.78rem;color:var(--muted)}
-.wrap{overflow-x:auto}
-.lbcard{display:flex;align-items:center;gap:12px;min-height:76px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px;cursor:pointer;transition:background-color .15s,border-color .15s}
-.lbcard:hover{background:#f8faf8;border-color:#aabbb0}
-.lbcard:focus-visible{outline:3px solid rgba(49,105,85,.35);outline-offset:2px}
-.rank{width:28px;text-align:center;font-weight:800;color:var(--muted);flex:0 0 auto}
-.rank.gold{color:var(--gold);font-size:1.2rem}
-.avatar{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:#fff;border:2px solid rgba(0,0,0,.08)}
-.lbname{flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;overflow-wrap:anywhere}
-.lbpts{font-weight:800;font-size:1.1rem;color:var(--red);text-align:right;white-space:nowrap}
-.lbpts small{display:block;font-size:.65rem;font-weight:500;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 auto 18px;max-width:700px}
-.tabbtn{min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface);color:var(--muted);font-size:.88rem;font-weight:700}
-.tabbtn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.rules h3{margin:1.1em 0 .2em}
-.rules p{margin:.2em 0;color:var(--muted);font-size:.92rem}
-.edition-select{max-width:240px;margin:0 auto 16px}
-.hall-year{margin:0 0 12px;color:var(--muted);font-size:.8rem;font-weight:750;text-transform:uppercase}
-.hall-winner{display:flex;align-items:center;gap:14px;padding:14px;background:#f8f5e9;border:1px solid #e6d9aa;border-radius:8px}
-.hall-crown{font-size:1.7rem;line-height:1}
-.hall-name{min-width:0;flex:1;font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;font-weight:700;overflow-wrap:anywhere}
-.hall-points{color:var(--gold);font-weight:800;white-space:nowrap}
-.podium{margin-top:10px}
-.podium-row{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 2px;border-bottom:1px solid var(--line)}
-.podium-row:last-child{border-bottom:0}
-.podium-rank{width:28px;color:var(--muted);font-weight:750;text-align:center;flex:0 0 auto}
-.podium-name{min-width:0;flex:1;overflow-wrap:anywhere}
-.podium-points{font-weight:700;white-space:nowrap}
-footer{max-width:760px;margin:30px auto 0!important;padding:16px 0 8px!important;color:var(--muted)!important;border-color:var(--line)!important}
-@media(min-width:700px){body{padding:30px 32px 18px}.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.lbcard{padding:13px 18px}}
-@media(max-width:360px){body{padding:16px 12px}.lbcard{gap:8px;padding:10px}.avatar{width:42px;height:42px}.hall-winner{gap:10px;padding:12px}}
+body{margin:0;min-height:100vh;padding:0 20px 20px;background:var(--page);color:var(--ink);font-family:"Trebuchet MS",Verdana,sans-serif}
+body>div:not(.site-header),body>footer{max-width:940px;margin-left:auto;margin-right:auto}
+.site-header{max-width:940px;margin:0 auto 28px;padding-top:24px}
+.brand{display:block;width:min(100%,340px);height:auto;margin:0 auto 22px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:4px;padding:5px;border:1px solid #ad8ac8;border-radius:10px;background:#38185f;overflow-x:auto}
+.tabbtn{min-width:0;min-height:42px;padding:8px 12px;border:0;border-radius:6px;background:transparent;color:#e4d7ef;font-size:.84rem;font-weight:700;white-space:nowrap}
+.tabbtn.active{background:#fff;color:#4d247f}
+h2{font-family:Georgia,serif;font-size:1.25rem;margin:1.4em 0 .5em}
+.box{background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px}
+input,select,button{font:inherit;min-height:44px;padding:9px 12px;border-radius:7px;border:1px solid var(--line);background:#3b1b65;color:var(--ink)}
+input,select{width:100%;margin:4px 0}input::placeholder{color:#d0c0df}input:disabled{opacity:.65;cursor:not-allowed}
+button{cursor:pointer;background:#fff;color:#4d247f;border-color:#fff;font-weight:700}button:hover{background:#e8dcf2;border-color:#e8dcf2}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #f3d87c;outline-offset:2px}
+button.sec{background:transparent;color:#fff;border:1px solid var(--line);font-weight:600;padding:6px 10px;font-size:.82rem}button.sec:hover{background:#714a9c}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 130px;min-width:0}
+.role{border-radius:8px;padding:12px;margin:8px 0;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff}
+.role h3{margin:0 0 2px;font-size:.8rem;text-transform:uppercase}.role .cond{font-size:.72rem;color:var(--muted)}
+.character{display:flex;gap:12px;align-items:flex-start}.portrait{width:72px;height:84px;flex:0 0 72px;display:grid;place-items:center;overflow:hidden;border:1px solid #a68abe;border-radius:6px;background:#3b1b65;color:#e0d4ed;font-family:Georgia,serif;font-size:1.4rem;text-decoration:none}.portrait img{width:100%;height:100%;object-fit:cover}.character-body{flex:1;min-width:0}.character-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}.character-controls input{margin:0}.character-controls .person-input{flex:1 1 150px;min-width:0}.character-controls .age-input{flex:0 0 72px;width:72px}.character-controls button{flex:0 0 auto}
+.pick{margin-top:5px;font-weight:600;overflow-wrap:anywhere}.dead{text-decoration:line-through;opacity:.75}.tag{font-size:.8rem;color:var(--muted)}
+.lbcard{width:100%;display:flex;align-items:center;gap:12px;min-height:76px;background:rgba(255,255,255,.09);color:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:9px;text-align:left}.lbcard:hover{background:#704797;border-color:#d0b4e3}
+.rank{width:28px;text-align:center;font-weight:800;color:var(--muted);flex:0 0 auto}.rank.gold{color:var(--gold);font-size:1.2rem}
+.avatar{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.lbname{flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;overflow-wrap:anywhere}.lbpts{font-weight:800;font-size:1.1rem;color:#fff;text-align:right;white-space:nowrap}.lbpts small{display:block;font-size:.65rem;font-weight:500;color:var(--muted)}
+.rules h3{margin:1.1em 0 .2em}.rules p{margin:.2em 0;color:var(--muted);font-size:.92rem}.edition-select{max-width:310px;margin:0 auto 16px}.history-fields{margin-top:18px}.history-fields label{font-size:.8rem;color:var(--muted)}
+.hall-section{padding:8px 0 20px;border-bottom:1px solid var(--line)}.hall-section h2{margin-bottom:5px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.2);text-align:right}th:first-child,td:first-child,th[scope=row],.alltime thead th:nth-child(2){text-align:left}th[scope=row]{overflow-wrap:anywhere}.record-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:.9rem}.record-row>span{color:var(--muted)}.record-row>div{text-align:right;overflow-wrap:anywhere}.notice{padding:12px;border-left:3px solid var(--gold);background:#3d1c68;font-size:.85rem;line-height:1.5}
+footer{max-width:940px;margin:30px auto 0!important;padding:16px 0 8px!important;color:var(--muted)!important;border-color:var(--line)!important}
+@media(max-width:480px){body{padding:0 12px 16px}.site-header{padding-top:16px;margin-bottom:20px}.brand{width:min(90%,290px);margin-bottom:16px}.tabs{grid-template-columns:minmax(58px,1fr) minmax(48px,.8fr) minmax(76px,1.25fr) minmax(64px,1fr);gap:0}.tabbtn{padding:8px 2px;font-size:.68rem}.lbcard{gap:8px;padding:10px}.avatar{width:42px;height:42px}.portrait{width:58px;height:72px;flex-basis:58px}.character{gap:8px}.character-controls .person-input{flex-basis:100%}.record-row{flex-wrap:wrap}.record-row>div{text-align:left}}
 </style>
 </head>
 <body>
-<h1>⚰️ FANTAMORTO ROMA</h1>
-<div class="tagline">Classifica squadre</div>
-
-<div class="tabs">
+<header class="site-header">
+<img class="brand" src="logo%20fantamorto.jpeg" alt="Fantamorto">
+<nav class="tabs" aria-label="Navigazione principale">
   <button class="tabbtn active" id="tabLB" type="button" aria-pressed="true">Classifica</button>
   <button class="tabbtn" id="tabSearch" type="button" aria-pressed="false">Cerca</button>
   <button class="tabbtn" id="tabRules" type="button" aria-pressed="false">Regolamento</button>
   <button class="tabbtn" id="tabAlbo" type="button" aria-pressed="false">Albo d'oro</button>
-</div>
+</nav>
+</header>
 
 <div class="edition-select" id="editionWrap">
-  <select id="edition">
-    <option value="2025">Edizione 2025/2026</option>
-    <option value="2026">Edizione 2026/2027</option>
+  <select id="edition" aria-label="Edizione">
+    <option value="2023">Roma 2023-2024</option>
+    <option value="2024">Nusco 2024-2025</option>
+    <option value="2025">Roma 2025-2026</option>
+    <option value="2026">Magliano 2026-2027</option>
   </select>
 </div>
 
@@ -132,13 +110,24 @@ const ROLES=[
  {k:"rosa",n:"Quota rosa",c:"Donna",m:1,col:"#b5537a",bg:"#f4dde7"},
  {k:"ohno",n:"Oh Noooo",c:"Augurato dal profondo del cuore",m:1,col:"#d2762b",bg:"#fae2cd"}
 ];
+const EDITIONS={
+ "2023":{label:"Roma 2023-2024",roles:ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte) × moltiplicatore del ruolo, con un minimo di zero.`,historical:true},
+ "2024":{label:"Nusco 2024-2025",roles:ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte) × moltiplicatore del ruolo, con un minimo di zero.`,historical:true},
+ "2025":{label:"Roma 2025-2026",roles:ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte) × moltiplicatore del ruolo, con un minimo di zero.`},
+ "2026":{label:"Magliano 2026-2027",roles:ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte) × moltiplicatore del ruolo, con un minimo di zero.`}
+};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
 let sb=null, teams=[];
 const ACTIVE_EDITION="2026";
 
-const pOf=(r,p)=>(!p||!p.dead||p.age===""||p.age==null)?0:Math.max(0,100-Number(p.age))*r.m;
-const tot=t=>ROLES.reduce((s,r)=>s+pOf(r,(t.picks||{})[r.k]),0);
+const editionOf=t=>EDITIONS[t.edition||"2025"]||EDITIONS["2025"];
+const pOf=(r,p,edition=EDITIONS["2025"])=>(!p||!p.dead||p.age===""||p.age==null||!Number.isFinite(Number(p.age))||Number(p.age)<0)?0:edition.score(r,Number(p.age),edition.basePoints);
+const tot=t=>{
+  const manual=t.picks?.__history?.score;
+  if(editionOf(t).historical&&manual!==undefined&&manual!==null&&manual!==""&&Number.isFinite(Number(manual))&&Number(manual)>=0) return Number(manual);
+  return editionOf(t).roles.reduce((s,r)=>s+pOf(r,(t.picks||{})[r.k],editionOf(t)),0);
+};
 
 let openTeam=null;
 
@@ -147,46 +136,99 @@ function colorFor(name){ let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>
 const MEDALS=["🥇","🥈","🥉"];
 
 let currentEdition=localStorage.getItem("fm_edition")||"2025";
+if(!EDITIONS[currentEdition]) currentEdition="2025";
+let currentTab="lb";
 
 function teamsInEdition(){ return teams.filter(t=>(t.edition||"2025")===currentEdition); }
 function isNameLocked(edition){
+  if(EDITIONS[edition]?.historical) return false;
   const startYear=Number(edition||"2025");
   if(!Number.isInteger(startYear)) return false;
   return Date.now()>=new Date(startYear+1,0,7).getTime();
 }
 
+const COMPETITORS={};
+function hasResult(t){
+  const score=t.picks?.__history?.score;
+  return !editionOf(t).historical||(score!==undefined&&score!==null&&score!==""&&Number.isFinite(Number(score))&&Number(score)>=0)||editionOf(t).roles.some(r=>(t.picks||{})[r.k]?.name);
+}
+function standings(list){
+  const sorted=[...list].sort((a,b)=>tot(b)-tot(a)||a.name.localeCompare(b.name,"it"));
+  return sorted.map((team,index)=>({team,rank:index&&tot(team)===tot(sorted[index-1])?sorted.findIndex(other=>tot(other)===tot(team))+1:index+1}));
+}
+function hallStats(allTeams){
+  const finished=allTeams.filter(t=>EDITIONS[t.edition||"2025"]&&Number(t.edition||"2025")<Number(ACTIVE_EDITION));
+  const completed=finished.filter(hasResult);
+  const pending=finished.length-completed.length;
+  const duplicates=new Map();
+  completed.forEach(t=>{const person=COMPETITORS[t.id]; if(person){const key=`${t.edition||"2025"}|${person.id}`; duplicates.set(key,(duplicates.get(key)||0)+1);}});
+  const participants=new Map();
+  let unlinked=0, duplicate=false;
+  const identity=t=>{
+    const person=COMPETITORS[t.id];
+    if(person&&duplicates.get(`${t.edition||"2025"}|${person.id}`)===1) return {id:`person:${person.id}`,name:person.name};
+    if(person) duplicate=true; else unlinked++;
+    return {id:`team:${t.id}`,name:t.name};
+  };
+  const teamData=completed.map(t=>{
+    const person=identity(t), picks=editionOf(t).roles.map(r=>(t.picks||{})[r.k]).filter(Boolean);
+    const victims=picks.filter(p=>p.dead&&p.name);
+    const entry=participants.get(person.id)||{...person,points:0,victims:0,medals:[0,0,0]};
+    entry.points+=tot(t); entry.victims+=victims.length; participants.set(person.id,entry);
+    return {team:t,person,points:tot(t),victims:victims.length,picks:victims};
+  });
+  Object.keys(EDITIONS).filter(e=>Number(e)<Number(ACTIVE_EDITION)).forEach(edition=>{
+    standings(completed.filter(t=>(t.edition||"2025")===edition)).forEach(({team,rank})=>{
+      if(rank<=3){const data=teamData.find(item=>item.team===team); participants.get(data.person.id).medals[rank-1]++;}
+    });
+  });
+  const people=[...participants.values()];
+  const youngest=teamData.flatMap(item=>item.picks.filter(p=>p.age!==""&&p.age!=null&&Number.isFinite(Number(p.age))&&Number(p.age)>=0).map(p=>({name:p.name,age:Number(p.age),team:item.team})));
+  return {teamData,people,youngest,unlinked,duplicate,pending};
+}
+
 function renderList(){
-  const lb=teamsInEdition().sort((a,b)=>tot(b)-tot(a));
-  $("#lb").innerHTML=lb.length?lb.map((t,i)=>{
-    const initials=esc(t.name).slice(0,2).toUpperCase();
-    const rank=i<3?`<span class="rank gold">${MEDALS[i]}</span>`:`<span class="rank">${i+1}</span>`;
-    return `<div class="lbcard" data-open="${t.id}">
+  const editionTeams=teamsInEdition();
+  const lb=[...standings(editionTeams.filter(hasResult)),...editionTeams.filter(t=>!hasResult(t)).map(team=>({team,rank:null}))];
+  $("#lb").innerHTML=lb.length?lb.map(({team:t,rank:position})=>{
+    const initials=esc(t.name.slice(0,2).toUpperCase());
+    const rank=position===null?`<span class="rank">—</span>`:position<=3?`<span class="rank gold">${MEDALS[position-1]}</span>`:`<span class="rank">${position}</span>`;
+    return `<button type="button" class="lbcard" data-open="${esc(t.id)}" aria-label="Apri ${esc(t.name)}, ${position===null?"risultato non disponibile":`${tot(t)} punti`}">
       ${rank}
       <div class="avatar" style="background:${colorFor(t.name)}">${initials}</div>
       <div class="lbname">${esc(t.name)}</div>
-      <div class="lbpts">${tot(t)}<small>punti</small></div>
-    </div>`;
+      <div class="lbpts">${position===null?"—":tot(t)}<small>${position===null?"in attesa":"punti"}</small></div>
+    </button>`;
   }).join("")
     :`<div class="box" style="text-align:center;color:var(--mut)">Nessuna squadra ancora.</div>`;
 }
 
 function renderAlbo(){
-  const editions=[...new Set(teams.map(t=>t.edition||"2025").filter(e=>Number(e)<Number(ACTIVE_EDITION)))]
-    .sort((a,b)=>Number(b)-Number(a));
-  if(!editions.length){
-    $("#alboView").innerHTML=`<div class="box" style="text-align:center;color:var(--mut)">L'albo d'oro si aggiornerà con i vincitori delle edizioni concluse.</div>`;
-    return;
-  }
-  $("#alboView").innerHTML=editions.map(edition=>{
-    const standings=teams.filter(t=>(t.edition||"2025")===edition).sort((a,b)=>tot(b)-tot(a));
-    const winner=standings[0];
-    const yearLabel=`${edition}/${Number(edition)+1}`;
-    return `<section class="box" aria-label="Edizione ${yearLabel}">
-      <h2 class="hall-year">Edizione ${yearLabel}</h2>
-      <div class="hall-winner"><span class="hall-crown" aria-hidden="true">♛</span><div class="hall-name">${esc(winner.name)}</div><div class="hall-points">${tot(winner)} pt</div></div>
-      ${standings.length>1?`<div class="podium">${standings.slice(1,3).map((team,index)=>`<div class="podium-row"><span class="podium-rank">${index+2}°</span><span class="podium-name">${esc(team.name)}</span><span class="podium-points">${tot(team)} pt</span></div>`).join("")}</div>`:""}
+  const {teamData,people,youngest,unlinked,duplicate,pending}=hallStats(teams);
+  const medals=[...people].filter(p=>p.medals.some(Boolean)).sort((a,b)=>b.medals[0]-a.medals[0]||b.medals[1]-a.medals[1]||b.medals[2]-a.medals[2]||a.name.localeCompare(b.name,"it"));
+  const points=[...people].sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,"it"));
+  const best=(items,value,format,minimum=false)=>{
+    if(!items.length) return "<span class='tag'>Non disponibile</span>";
+    const extreme=Math[minimum?"min":"max"](...items.map(value));
+    return items.filter(item=>value(item)===extreme).map(format).join("<br>");
+  };
+  const teamRecord=item=>`${esc(item.team.name)} · ${esc(editionOf(item.team).label)} <strong>${item.points} pt</strong>`;
+  const victimRecord=item=>`${esc(item.team.name)} · ${esc(editionOf(item.team).label)} <strong>${item.victims}</strong>`;
+  const personRecord=(item,key,suffix)=>`${esc(item.name)} <strong>${item[key]}${suffix}</strong>`;
+  const record=(label,content)=>`<div class="record-row"><span>${label}</span><div>${content}</div></div>`;
+  const incomplete=(unlinked?"Alcune squadre non sono ancora associate a un concorrente: i totali all-time possono essere incompleti. ":"")+(duplicate?"Sono presenti associazioni duplicate nella stessa edizione, mantenute separate. ":"")+(pending?"Le squadre storiche senza risultati o personaggi non sono ancora incluse. ":"");
+  $("#alboView").innerHTML=`
+    ${incomplete?`<p class="notice">${incomplete}</p>`:""}
+    <section class="hall-section"><h2>Medagliere</h2><p class="tag">Edizioni concluse · ordinato per ori, argenti e bronzi</p>
+      <div class="table-wrap"><table><thead><tr><th>Concorrente</th><th aria-label="Ori">🥇</th><th aria-label="Argenti">🥈</th><th aria-label="Bronzi">🥉</th></tr></thead><tbody>${medals.length?medals.map(p=>`<tr><th scope="row">${esc(p.name)}</th>${p.medals.map(n=>`<td>${n}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="4">Nessun risultato disponibile.</td></tr>`}</tbody></table></div></section>
+    <section class="hall-section"><h2>Classifica all-time</h2><div class="table-wrap"><table class="alltime"><thead><tr><th>Pos.</th><th>Concorrente</th><th>Punti</th></tr></thead><tbody>${points.length?points.map(p=>`<tr><td>${points.findIndex(other=>other.points===p.points)+1}°</td><th scope="row">${esc(p.name)}</th><td>${p.points}</td></tr>`).join(""):`<tr><td colspan="3">Nessun risultato disponibile.</td></tr>`}</tbody></table></div></section>
+    <section class="hall-section"><h2>Record</h2><p class="tag">Vittime e relativi record si basano sui personaggi registrati e possono essere incompleti.</p>
+      ${record("Punteggio",best(teamData,item=>item.points,teamRecord))}
+      ${record("Punteggio all-time",best(people,item=>item.points,item=>personRecord(item,"points"," pt")))}
+      ${record("Vittime",best(teamData.filter(item=>item.victims),item=>item.victims,victimRecord))}
+      ${record("Vittime all-time",best(people.filter(item=>item.victims),item=>item.victims,item=>personRecord(item,"victims","")))}
+      ${record("Vittima più giovane",best(youngest,item=>item.age,item=>`${esc(item.name)} · ${esc(item.team.name)} · ${esc(editionOf(item.team).label)} <strong>${item.age} anni</strong>`,true))}
     </section>`;
-  }).join("");
 }
 
 function renderDetail(id){
@@ -194,17 +236,61 @@ function renderDetail(id){
   if(!t){ showList(); return; }
   const nameLocked=isNameLocked(t.edition);
   $("#teamDetail").innerHTML=`<div class="box"><div class="row" style="align-items:center">
-    <div class="avatar" style="background:${colorFor(t.name)};flex:0 0 auto">${esc(t.name).slice(0,2).toUpperCase()}</div>
+    <div class="avatar" style="background:${colorFor(t.name)};flex:0 0 auto">${esc(t.name.slice(0,2).toUpperCase())}</div>
     <h2 style="margin:0;flex:1 1 auto">${esc(t.name)} — ${tot(t)} pt</h2>
     <button class="sec" style="flex:0 0 auto" data-del="${t.id}">Elimina</button></div>`+
-    ROLES.map(r=>{const p=(t.picks||{})[r.k]||{};return `<div class="role" style="border-color:${r.col};background:${r.bg}">
-      <h3 style="color:${r.col}">${r.n} ×${r.m}</h3><div class="cond">${r.c}</div>
-      <div class="pick ${p.dead?"dead":""}">${p.name?esc(p.name):"<i style='opacity:.5'>libero</i>"} ${p.dead?"† "+p.age+" anni · "+pOf(r,p)+" pt":""}</div>
-      <div class="row" style="margin-top:6px">
-        <input placeholder="${nameLocked?"Bloccato dal 7 gennaio":"Personaggio"}" value="${p.name?esc(p.name):""}" data-t="${t.id}" data-r="${r.k}" data-f="name" ${nameLocked?'disabled title="Modifica non disponibile dal 7 gennaio"':""}>
-        <input type="number" placeholder="Età" value="${p.age!=null?p.age:""}" data-t="${t.id}" data-r="${r.k}" data-f="age" style="flex:0 0 80px">
-        <button class="sec" style="flex:0 0 auto" data-dead="${t.id}|${r.k}">${p.dead?"↩︎ Vivo":"✝ Morto"}</button>
-      </div></div>`}).join("")+"</div>";
+    (editionOf(t).historical?`<div class="row history-fields"><label>Nome squadra<input value="${esc(t.name)}" data-team-name="${esc(t.id)}"></label><label>Punteggio finale (facoltativo)<input type="number" min="0" step="1" placeholder="Calcolato dai personaggi" value="${esc(t.picks?.__history?.score??"")}" data-score="${esc(t.id)}"></label></div><p class="tag">Lascia vuoto il punteggio per calcolarlo dai personaggi.</p>`:"")+
+    editionOf(t).roles.map(r=>{const p=(t.picks||{})[r.k]||{};return `<div class="role character">
+      <a class="portrait" data-portrait="${esc(p.name||"")}" aria-label="${p.name?`Immagine di ${esc(p.name)}`:"Immagine non disponibile"}">${p.name?esc(p.name.trim().charAt(0).toUpperCase()):"?"}</a>
+      <div class="character-body"><h3>${r.n} ×${r.m}</h3><div class="cond">${r.c}</div>
+      <div class="pick ${p.dead?"dead":""}">${p.name?esc(p.name):"<i style='opacity:.7'>libero</i>"} ${p.dead?"† "+(p.age!==""&&p.age!=null?esc(p.age)+" anni · ":"")+pOf(r,p,editionOf(t))+" pt":""}</div>
+      <div class="character-controls">
+        <input class="person-input" aria-label="Personaggio ${r.n}" placeholder="${nameLocked?"Bloccato dal 7 gennaio":"Personaggio"}" value="${p.name?esc(p.name):""}" data-t="${esc(t.id)}" data-r="${r.k}" data-f="name" ${nameLocked?'disabled title="Modifica non disponibile dal 7 gennaio"':""}>
+        <input class="age-input" aria-label="Età ${r.n}" type="number" min="0" max="150" step="1" placeholder="Età" value="${p.age!=null?esc(p.age):""}" data-t="${esc(t.id)}" data-r="${r.k}" data-f="age">
+        <button class="sec" type="button" aria-pressed="${!!p.dead}" data-dead="${esc(t.id)}|${r.k}">${p.dead?"↩ Vivo":"✝ Morto"}</button>
+      </div></div></div>`}).join("")+"</div>";
+  loadPortraits();
+}
+
+const portraitCache=new Map();
+async function portraitFor(name){
+  const key=name.trim().toLocaleLowerCase("it");
+  if(!portraitCache.has(key)) portraitCache.set(key,(async()=>{
+    try{
+      const search=await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(name)}&language=it&format=json&origin=*&limit=5`);
+      if(!search.ok) throw new Error("Wikidata");
+      const hits=(await search.json()).search||[];
+      if(!hits.length) return null;
+      const response=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${hits.map(hit=>hit.id).join("|")}&props=claims&format=json&origin=*`);
+      if(!response.ok) throw new Error("Wikidata");
+      const entities=(await response.json()).entities||{};
+      for(const hit of hits){
+        const claims=entities[hit.id]?.claims||{};
+        const human=(claims.P31||[]).some(claim=>claim.mainsnak?.datavalue?.value?.id==="Q5");
+        const image=claims.P18?.find(claim=>claim.mainsnak?.datavalue?.value)?.mainsnak.datavalue.value;
+        if(human&&typeof image==="string") return image;
+      }
+      return null;
+    }catch(error){portraitCache.delete(key); return null;}
+  })());
+  return portraitCache.get(key);
+}
+function loadPortraits(){
+  document.querySelectorAll("[data-portrait]").forEach(async portrait=>{
+    const name=portrait.dataset.portrait.trim();
+    if(!name) return;
+    const image=await portraitFor(name);
+    if(!image||!portrait.isConnected||portrait.dataset.portrait.trim()!==name) return;
+    const filename=encodeURIComponent(image.replace(/ /g,"_"));
+    const img=document.createElement("img");
+    img.alt=`${name}, immagine da Wikimedia Commons`;
+    img.loading="lazy";
+    img.onerror=()=>{img.remove(); portrait.removeAttribute("href"); portrait.textContent=name.charAt(0).toUpperCase();};
+    img.src=`https://commons.wikimedia.org/wiki/Special:Redirect/file/${filename}?width=144`;
+    portrait.href=`https://commons.wikimedia.org/wiki/File:${filename}`;
+    portrait.target="_blank"; portrait.rel="noopener noreferrer"; portrait.title="Fonte: Wikimedia Commons";
+    portrait.replaceChildren(img);
+  });
 }
 
 function runSearch(){
@@ -213,7 +299,7 @@ function runSearch(){
   if(!q){ box.innerHTML=""; return; }
   const hits=[];
   teams.forEach(t=>{
-    ROLES.forEach(r=>{
+    editionOf(t).roles.forEach(r=>{
       const p=(t.picks||{})[r.k];
       if(p && p.name && p.name.toLowerCase().includes(q)){
         hits.push({team:t.name, edition:t.edition||"2025", role:r.n, col:r.col, personName:p.name, dead:!!p.dead});
@@ -221,12 +307,12 @@ function runSearch(){
     });
   });
   if(!hits.length){
-    box.innerHTML=`<div class="tag" style="color:#c0392b">Nessuna squadra ha scelto un personaggio che corrisponde a "${esc($("#searchInput").value.trim())}".</div>`;
+    box.innerHTML=`<div class="tag" style="color:#ffd5d1">Nessuna squadra ha scelto un personaggio che corrisponde a "${esc($("#searchInput").value.trim())}".</div>`;
     return;
   }
   box.innerHTML=hits.map(h=>
-    `<div class="role" style="border-color:${h.col};background:transparent;color:var(--tx);margin:6px 0">
-      <b>${esc(h.personName)}</b> ${h.dead?"† ":""}è in <b>${esc(h.team)}</b> (edizione ${h.edition}) — ruolo ${h.role}
+    `<div class="role" style="margin:6px 0">
+      <b>${esc(h.personName)}</b> ${h.dead?"† ":""}è in <b>${esc(h.team)}</b> (${esc(EDITIONS[h.edition]?.label||h.edition)}) — ruolo ${esc(h.role)}
     </div>`).join("");
 }
 $("#searchBtn").onclick=runSearch;
@@ -243,7 +329,7 @@ async function checkWikidata(){
     const searchUrl=`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=it&format=json&origin=*&limit=1`;
     const sres=await (await fetch(searchUrl)).json();
     const hit=sres.search && sres.search[0];
-    if(!hit){ box.innerHTML=`<div class="tag" style="color:#c0392b">Nessun risultato trovato su Wikidata per "${esc(q)}".</div>`; return; }
+    if(!hit){ box.innerHTML=`<div class="tag" style="color:#ffd5d1">Nessun risultato trovato su Wikidata per "${esc(q)}".</div>`; return; }
 
     const entUrl=`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${hit.id}&props=claims&format=json&origin=*`;
     const eres=await (await fetch(entUrl)).json();
@@ -255,25 +341,25 @@ async function checkWikidata(){
     if(death){
       const dy=wdYear(death), by=birth?wdYear(birth):null;
       const age=by?dy-by:null;
-      box.innerHTML=`<div class="role" style="border-color:#c0392b;background:transparent;color:var(--tx)">
+      box.innerHTML=`<div class="role">
         <b>${esc(hit.label||q)}</b>${desc?` — <span class="tag">${desc}</span>`:""}<br>
         † risulta deceduto/a nel <b>${dy}</b>${age?` (circa ${age} anni)`:""}
       </div>`;
     }else{
-      box.innerHTML=`<div class="role" style="border-color:#4c9a7a;background:transparent;color:var(--tx)">
+      box.innerHTML=`<div class="role">
         <b>${esc(hit.label||q)}</b>${desc?` — <span class="tag">${desc}</span>`:""}<br>
-        Nessuna data di morte registrata: risulta in vita.
+        Nessuna data di morte registrata su Wikidata.
       </div>`;
     }
   }catch(err){
-    box.innerHTML=`<div class="tag" style="color:#c0392b">Errore nella verifica: ${esc(err.message)}</div>`;
+    box.innerHTML=`<div class="tag" style="color:#ffd5d1">Errore nella verifica: ${esc(err.message)}</div>`;
   }
 }
 $("#wdBtn").onclick=checkWikidata;
 $("#wdInput").addEventListener("keydown",e=>{ if(e.key==="Enter") checkWikidata(); });
 
-function showList(){ openTeam=null; $("#listView").style.display=""; $("#detailView").style.display="none"; renderList(); }
-function showDetail(id){ openTeam=id; $("#listView").style.display="none"; $("#detailView").style.display=""; renderDetail(id); }
+function showList(){ openTeam=null; $("#listView").style.display=""; $("#detailView").style.display="none"; $("#addBox").style.display=currentTab==="lb"&&(currentEdition===ACTIVE_EDITION||EDITIONS[currentEdition].historical)?"":"none"; renderList(); }
+function showDetail(id){ openTeam=id; $("#listView").style.display="none"; $("#detailView").style.display=""; $("#addBox").style.display="none"; renderDetail(id); }
 
 function render(){
   renderList();
@@ -281,7 +367,7 @@ function render(){
   if(openTeam) renderDetail(openTeam);
 }
 
-function showError(msg){ const s=$("#status"); s.textContent=msg; s.style.display=""; s.style.color="#c0392b"; }
+function showError(msg){ const s=$("#status"); s.textContent=msg; s.style.display=""; s.style.color="#ffd5d1"; }
 function clearError(){ const s=$("#status"); s.style.display="none"; }
 
 async function save(t){
@@ -305,29 +391,50 @@ document.addEventListener("click",async e=>{
     t.picks=t.picks||{}; t.picks[rk]=t.picks[rk]||{name:"",age:""}; t.picks[rk].dead=!t.picks[rk].dead; render(); save(t); }
 });
 document.addEventListener("change",e=>{
+  if(e.target.dataset.teamName){
+    const t=teams.find(x=>x.id===e.target.dataset.teamName);
+    const name=e.target.value.trim();
+    if(t&&editionOf(t).historical&&name){ t.name=name; render(); save(t); }
+    else if(t) render();
+    return;
+  }
+  if(e.target.dataset.score){
+    const t=teams.find(x=>x.id===e.target.dataset.score);
+    const value=e.target.value;
+    if(t&&editionOf(t).historical&&(value===""||(Number.isInteger(Number(value))&&Number(value)>=0))){
+      t.picks=t.picks||{}; t.picks.__history=t.picks.__history||{};
+      if(value==="") delete t.picks.__history.score; else t.picks.__history.score=Number(value);
+      render(); save(t);
+    }else if(t) render();
+    return;
+  }
   const d=e.target.dataset; if(!d.t)return;
   const t=teams.find(x=>x.id===d.t); if(!t||d.f==="name"&&isNameLocked(t.edition))return;
+  if(d.f==="age"&&e.target.value!==""&&(!Number.isInteger(Number(e.target.value))||Number(e.target.value)<0||Number(e.target.value)>150)){render();return;}
   t.picks=t.picks||{}; t.picks[d.r]=t.picks[d.r]||{name:"",age:""};
   t.picks[d.r][d.f]=e.target.value; render(); save(t);
 });
 function renderRules(){
+  const edition=EDITIONS[currentEdition];
   $("#rulesView").innerHTML=`
-    <h2 style="margin-top:0">Regolamento</h2>
-    <p>Ogni squadra schiera 6 personaggi, uno per ruolo. Ogni ruolo ha una condizione da rispettare e un moltiplicatore.</p>
-    <p><b>Punteggio:</b> quando un personaggio muore, la squadra guadagna (100 − età alla morte) × moltiplicatore del ruolo.</p>
-    ${ROLES.map(r=>`<h3 style="color:${r.col}">${r.n} — ×${r.m}</h3><p>${r.c}</p>`).join("")}
+    <h2 style="margin-top:0">Regolamento · ${edition.label}</h2>
+    <p>Regole provvisorie, in attesa di conferma per questa edizione.</p>
+    <p>Ogni squadra schiera ${edition.roles.length} personaggi, uno per ruolo. Ogni ruolo ha una condizione da rispettare e un moltiplicatore.</p>
+    <p><b>Punteggio:</b> quando un personaggio muore, la squadra guadagna ${edition.scoreText(edition.basePoints)}</p>
+    ${edition.roles.map(r=>`<h3>${r.n} — ×${r.m}</h3><p>${r.c}</p>`).join("")}
   `;
 }
 
 function setTab(tab){
+  currentTab=tab;
   const activeTabs={lb:"#tabLB",search:"#tabSearch",rules:"#tabRules",albo:"#tabAlbo"};
   Object.entries(activeTabs).forEach(([key,selector])=>{
     const active=tab===key;
     $(selector).classList.toggle("active",active);
     $(selector).setAttribute("aria-pressed",String(active));
   });
-  $("#editionWrap").style.display=tab==="lb"?"":"none";
-  $("#addBox").style.display=tab==="lb"&&currentEdition===ACTIVE_EDITION?"":"none";
+  $("#editionWrap").style.display=tab==="lb"||tab==="rules"?"":"none";
+  $("#addBox").style.display=tab==="lb"&&(currentEdition===ACTIVE_EDITION||EDITIONS[currentEdition].historical)?"":"none";
   $("#searchView").style.display=tab==="search"?"":"none";
   $("#rulesView").style.display=tab==="rules"?"":"none";
   $("#alboView").style.display=tab==="albo"?"":"none";
@@ -343,12 +450,13 @@ $("#tabAlbo").onclick=()=>setTab("albo");
 
 function applyEdition(){
   $("#edition").value=currentEdition;
-  $("#addBox").style.display=currentEdition===ACTIVE_EDITION?"":"none";
+  $("#addBox").style.display=currentTab==="lb"&&(currentEdition===ACTIVE_EDITION||EDITIONS[currentEdition].historical)?"":"none";
+  if(currentTab==="rules") renderRules();
   render();
 }
-$("#edition").onchange=e=>{ currentEdition=e.target.value; localStorage.setItem("fm_edition",currentEdition); showList(); applyEdition(); };
+$("#edition").onchange=e=>{ currentEdition=e.target.value; localStorage.setItem("fm_edition",currentEdition); if(currentTab==="lb") showList(); applyEdition(); };
 
-$("#add").onclick=()=>{const n=$("#tname").value.trim(); if(!n)return;
+$("#add").onclick=()=>{const n=$("#tname").value.trim(); if(!n||!(currentEdition===ACTIVE_EDITION||EDITIONS[currentEdition].historical))return;
   const t={id:"t"+Date.now()+Math.floor(Math.random()*999),name:n,edition:currentEdition,picks:{}};
   teams.push(t); $("#tname").value=""; render(); save(t);};
 
@@ -361,7 +469,7 @@ try{
 }catch(e){ showError("Supabase non configurato: controlla URL e chiave."); }
 </script>
 <footer style="text-align:center;margin-top:32px;padding:16px 0 8px;color:var(--mut);font-size:.75rem;line-height:1.6;border-top:1px solid var(--line)">
-  Fantamorto Roma 2025 · Regole a cura di Emanuele & Marco<br>
+  Fantamorto · Regole a cura di Emanuele & Marco<br>
   App creata dal Giaguaro<br>
   💀
 </footer>
