@@ -110,9 +110,21 @@ const ROLES=[
  {k:"rosa",n:"Quota rosa",c:"Donna",m:1,col:"#b5537a",bg:"#f4dde7"},
  {k:"ohno",n:"Oh Noooo",c:"Augurato dal profondo del cuore",m:1,col:"#d2762b",bg:"#fae2cd"}
 ];
+const NUSCO_ROLES=[
+ {k:"capitano",n:"Capitano",c:"Nessuna condizione",m:3,col:"#c9a227",bg:"#f6efdc"},
+ {k:"patriota",n:"Patriota",c:"Italiano · Over 60",m:2,col:"#3b6ea5",bg:"#dce8f5"},
+ {k:"giovane",n:"Così giovane!",c:"Under 40",m:2,col:"#5a9bd4",bg:"#dceaf7"},
+ {k:"rosa",n:"Quota rosa",c:"Donna",m:1,col:"#b5537a",bg:"#f4dde7"},
+ {k:"ohno",n:"Oh Noooo",c:"Augurato dal profondo del cuore",m:1,col:"#d2762b",bg:"#fae2cd"}
+];
+const ROMA_HISTORICAL_ROLES=[
+ {k:"personaggio1",n:"Personaggio 1",c:"Nessuna condizione",m:1,col:"#c9a227",bg:"#f6efdc"},
+ {k:"personaggio2",n:"Personaggio 2",c:"Nessuna condizione",m:1,col:"#3b6ea5",bg:"#dce8f5"},
+ {k:"personaggio3",n:"Personaggio 3",c:"Nessuna condizione",m:1,col:"#5a9bd4",bg:"#dceaf7"}
+];
 const EDITIONS={
- "2023":{label:"Roma 2023-2024",roles:ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte) × moltiplicatore del ruolo, con un minimo di zero.`,historical:true},
- "2024":{label:"Nusco 2024-2025",roles:ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte) × moltiplicatore del ruolo, con un minimo di zero.`,historical:true},
+ "2023":{label:"Roma 2023-2024",roles:ROMA_HISTORICAL_ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte), con un minimo di zero. Ogni persona ha il medesimo valore.`,historical:true},
+ "2024":{label:"Nusco 2024-2025",roles:NUSCO_ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte) × moltiplicatore del ruolo, con un minimo di zero.`,historical:true},
  "2025":{label:"Roma 2025-2026",roles:ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte) × moltiplicatore del ruolo, con un minimo di zero.`},
  "2026":{label:"Magliano 2026-2027",roles:ROLES.map(r=>({...r})),basePoints:100,score:(role,age,base)=>Math.max(0,base-age)*role.m,scoreText:base=>`(${base} − età alla morte) × moltiplicatore del ruolo, con un minimo di zero.`}
 };
@@ -123,10 +135,16 @@ const ACTIVE_EDITION="2026";
 
 const editionOf=t=>EDITIONS[t.edition||"2025"]||EDITIONS["2025"];
 const pOf=(r,p,edition=EDITIONS["2025"])=>(!p||!p.dead||p.age===""||p.age==null||!Number.isFinite(Number(p.age))||Number(p.age)<0)?0:edition.score(r,Number(p.age),edition.basePoints);
+const ROMA_LEGACY_KEYS=["capitano","patriota","giovane"];
+function personFor(t,r,index){
+  const picks=t.picks||{};
+  if((t.edition||"2025")!=="2023") return picks[r.k];
+  return picks[r.k]||picks[ROMA_LEGACY_KEYS[index]];
+}
 const tot=t=>{
   const manual=t.picks?.__history?.score;
   if(editionOf(t).historical&&manual!==undefined&&manual!==null&&manual!==""&&Number.isFinite(Number(manual))&&Number(manual)>=0) return Number(manual);
-  return editionOf(t).roles.reduce((s,r)=>s+pOf(r,(t.picks||{})[r.k],editionOf(t)),0);
+  return editionOf(t).roles.reduce((s,r,index)=>s+pOf(r,personFor(t,r,index),editionOf(t)),0);
 };
 
 let openTeam=null;
@@ -150,7 +168,7 @@ function isNameLocked(edition){
 const COMPETITORS={};
 function hasResult(t){
   const score=t.picks?.__history?.score;
-  return !editionOf(t).historical||(score!==undefined&&score!==null&&score!==""&&Number.isFinite(Number(score))&&Number(score)>=0)||editionOf(t).roles.some(r=>(t.picks||{})[r.k]?.name);
+  return !editionOf(t).historical||(score!==undefined&&score!==null&&score!==""&&Number.isFinite(Number(score))&&Number(score)>=0)||editionOf(t).roles.some((r,index)=>personFor(t,r,index)?.name);
 }
 function standings(list){
   const sorted=[...list].sort((a,b)=>tot(b)-tot(a)||a.name.localeCompare(b.name,"it"));
@@ -171,7 +189,7 @@ function hallStats(allTeams){
     return {id:`team:${t.id}`,name:t.name};
   };
   const teamData=completed.map(t=>{
-    const person=identity(t), picks=editionOf(t).roles.map(r=>(t.picks||{})[r.k]).filter(Boolean);
+    const person=identity(t), picks=editionOf(t).roles.map((r,index)=>personFor(t,r,index)).filter(Boolean);
     const victims=picks.filter(p=>p.dead&&p.name);
     const entry=participants.get(person.id)||{...person,points:0,victims:0,medals:[0,0,0]};
     entry.points+=tot(t); entry.victims+=victims.length; participants.set(person.id,entry);
@@ -240,7 +258,7 @@ function renderDetail(id){
     <h2 style="margin:0;flex:1 1 auto">${esc(t.name)} — ${tot(t)} pt</h2>
     <button class="sec" style="flex:0 0 auto" data-del="${t.id}">Elimina</button></div>`+
     (editionOf(t).historical?`<div class="row history-fields"><label>Nome squadra<input value="${esc(t.name)}" data-team-name="${esc(t.id)}"></label><label>Punteggio finale (facoltativo)<input type="number" min="0" step="1" placeholder="Calcolato dai personaggi" value="${esc(t.picks?.__history?.score??"")}" data-score="${esc(t.id)}"></label></div><p class="tag">Lascia vuoto il punteggio per calcolarlo dai personaggi.</p>`:"")+
-    editionOf(t).roles.map(r=>{const p=(t.picks||{})[r.k]||{};return `<div class="role character">
+    editionOf(t).roles.map((r,index)=>{const p=personFor(t,r,index)||{};return `<div class="role character">
       <a class="portrait" data-portrait="${esc(p.name||"")}" aria-label="${p.name?`Immagine di ${esc(p.name)}`:"Immagine non disponibile"}">${p.name?esc(p.name.trim().charAt(0).toUpperCase()):"?"}</a>
       <div class="character-body"><h3>${r.n} ×${r.m}</h3><div class="cond">${r.c}</div>
       <div class="pick ${p.dead?"dead":""}">${p.name?esc(p.name):"<i style='opacity:.7'>libero</i>"} ${p.dead?"† "+(p.age!==""&&p.age!=null?esc(p.age)+" anni · ":"")+pOf(r,p,editionOf(t))+" pt":""}</div>
@@ -299,8 +317,8 @@ function runSearch(){
   if(!q){ box.innerHTML=""; return; }
   const hits=[];
   teams.forEach(t=>{
-    editionOf(t).roles.forEach(r=>{
-      const p=(t.picks||{})[r.k];
+    editionOf(t).roles.forEach((r,index)=>{
+      const p=personFor(t,r,index);
       if(p && p.name && p.name.toLowerCase().includes(q)){
         hits.push({team:t.name, edition:t.edition||"2025", role:r.n, col:r.col, personName:p.name, dead:!!p.dead});
       }
@@ -419,7 +437,7 @@ function renderRules(){
   $("#rulesView").innerHTML=`
     <h2 style="margin-top:0">Regolamento · ${edition.label}</h2>
     <p>Regole provvisorie, in attesa di conferma per questa edizione.</p>
-    <p>Ogni squadra schiera ${edition.roles.length} personaggi, uno per ruolo. Ogni ruolo ha una condizione da rispettare e un moltiplicatore.</p>
+    <p>Ogni squadra schiera ${edition.roles.length} personaggi${currentEdition=== "2023"?" senza condizioni; tutte valgono allo stesso modo":"; uno per ruolo, con la relativa condizione e moltiplicatore"}.</p>
     <p><b>Punteggio:</b> quando un personaggio muore, la squadra guadagna ${edition.scoreText(edition.basePoints)}</p>
     ${edition.roles.map(r=>`<h3>${r.n} — ×${r.m}</h3><p>${r.c}</p>`).join("")}
   `;
