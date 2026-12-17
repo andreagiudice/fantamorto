@@ -14,6 +14,7 @@ h2{font-size:1.08rem;margin:1.4em 0 .5em}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
 input,select,button{font:inherit;min-height:44px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 input,select{width:100%;margin:4px 0}
+input:disabled{opacity:.72;cursor:not-allowed;background:#edf2ee}
 button{cursor:pointer;background:var(--red);color:#fff;border-color:var(--red);font-weight:650}
 button:hover{background:var(--red-dark);border-color:var(--red-dark)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(49,105,85,.35);outline-offset:2px}
@@ -148,6 +149,11 @@ const MEDALS=["🥇","🥈","🥉"];
 let currentEdition=localStorage.getItem("fm_edition")||"2025";
 
 function teamsInEdition(){ return teams.filter(t=>(t.edition||"2025")===currentEdition); }
+function isNameLocked(edition){
+  const startYear=Number(edition||"2025");
+  if(!Number.isInteger(startYear)) return false;
+  return Date.now()>=new Date(startYear+1,0,7).getTime();
+}
 
 function renderList(){
   const lb=teamsInEdition().sort((a,b)=>tot(b)-tot(a));
@@ -186,6 +192,7 @@ function renderAlbo(){
 function renderDetail(id){
   const t=teams.find(x=>x.id===id);
   if(!t){ showList(); return; }
+  const nameLocked=isNameLocked(t.edition);
   $("#teamDetail").innerHTML=`<div class="box"><div class="row" style="align-items:center">
     <div class="avatar" style="background:${colorFor(t.name)};flex:0 0 auto">${esc(t.name).slice(0,2).toUpperCase()}</div>
     <h2 style="margin:0;flex:1 1 auto">${esc(t.name)} — ${tot(t)} pt</h2>
@@ -194,7 +201,7 @@ function renderDetail(id){
       <h3 style="color:${r.col}">${r.n} ×${r.m}</h3><div class="cond">${r.c}</div>
       <div class="pick ${p.dead?"dead":""}">${p.name?esc(p.name):"<i style='opacity:.5'>libero</i>"} ${p.dead?"† "+p.age+" anni · "+pOf(r,p)+" pt":""}</div>
       <div class="row" style="margin-top:6px">
-        <input placeholder="Personaggio" value="${p.name?esc(p.name):""}" data-t="${t.id}" data-r="${r.k}" data-f="name">
+        <input placeholder="${nameLocked?"Bloccato dal 7 gennaio":"Personaggio"}" value="${p.name?esc(p.name):""}" data-t="${t.id}" data-r="${r.k}" data-f="name" ${nameLocked?'disabled title="Modifica non disponibile dal 7 gennaio"':""}>
         <input type="number" placeholder="Età" value="${p.age!=null?p.age:""}" data-t="${t.id}" data-r="${r.k}" data-f="age" style="flex:0 0 80px">
         <button class="sec" style="flex:0 0 auto" data-dead="${t.id}|${r.k}">${p.dead?"↩︎ Vivo":"✝ Morto"}</button>
       </div></div>`}).join("")+"</div>";
@@ -299,7 +306,8 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("change",e=>{
   const d=e.target.dataset; if(!d.t)return;
-  const t=teams.find(x=>x.id===d.t); t.picks=t.picks||{}; t.picks[d.r]=t.picks[d.r]||{name:"",age:""};
+  const t=teams.find(x=>x.id===d.t); if(!t||d.f==="name"&&isNameLocked(t.edition))return;
+  t.picks=t.picks||{}; t.picks[d.r]=t.picks[d.r]||{name:"",age:""};
   t.picks[d.r][d.f]=e.target.value; render(); save(t);
 });
 function renderRules(){
