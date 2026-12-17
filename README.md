@@ -1,5 +1,5 @@
 ```markdown
-# Fantamorto s
+# Fantamorto 
 
 Fantamorto è una web app responsive per gestire un campionato a squadre basato sui personaggi selezionati dagli utenti e sui personaggi realmente deceduti.
 
