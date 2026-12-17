@@ -5,41 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fantamorto Roma 2025</title>
 <style>
-:root{box-sizing:border-box;--bg:#2a1f42;--bg2:#3a2a5c;--card:#241a3a;--tx:#f4eefb;--mut:#b6a8d1;--line:#4d3c72;--gold:#e8c34a}
-@media (prefers-color-scheme:light){:root{--bg:#e9defa;--bg2:#f3ecff;--card:#ffffff;--tx:#2b2233;--mut:#6d6379;--line:#d9cfe4}}
+:root{box-sizing:border-box;color-scheme:light;--page:#f2f5f1;--surface:#fff;--ink:#1d2925;--muted:#62716a;--line:#d6dfd9;--red:#a73531;--red-dark:#832923;--gold:#a77b14;--green:#316955}
 *{box-sizing:border-box}
-body{margin:0 auto;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px;max-width:640px;min-height:100vh}
-h1{font-size:1.6rem;margin:.1em 0 .05em;letter-spacing:1px;text-align:center;font-weight:800}
-.tagline{text-align:center;color:var(--mut);font-size:.8rem;margin-bottom:20px;letter-spacing:.5px;text-transform:uppercase}
-h2{font-size:1.05rem;margin:1.4em 0 .5em}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
-input,button{font:inherit;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx)}
-input{width:100%;margin:4px 0}
-button{cursor:pointer;background:#8b5fd6;color:#fff;border:none;font-weight:600}
-button.sec{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:500;padding:4px 8px;font-size:.8rem}
+body{margin:0 auto;max-width:960px;min-height:100vh;padding:22px 16px 14px;background:radial-gradient(ellipse at 50% 0%,rgba(167,53,49,.09),transparent 42%),var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.8rem;line-height:1.1;margin:.1em 0 .16em;text-align:center;font-weight:700}
+.tagline{text-align:center;color:var(--muted);font-size:.78rem;margin-bottom:22px;text-transform:uppercase}
+h2{font-size:1.08rem;margin:1.4em 0 .5em}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+input,select,button{font:inherit;min-height:44px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+input,select{width:100%;margin:4px 0}
+button{cursor:pointer;background:var(--red);color:#fff;border-color:var(--red);font-weight:650}
+button:hover{background:var(--red-dark);border-color:var(--red-dark)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(49,105,85,.35);outline-offset:2px}
+button.sec{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:550;padding:6px 10px;font-size:.82rem}
+button.sec:hover{background:#edf2ee;color:var(--ink)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1 1 130px}
-.role{border-radius:12px;padding:10px 12px;margin:8px 0;border:2px solid;color:#2b2233}
-.role h3{margin:0 0 2px;font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+.role{border-radius:8px;padding:10px 12px;margin:8px 0;border:2px solid;color:#2b2233}
+.role h3{margin:0 0 2px;font-size:.8rem;text-transform:uppercase}
 .role .cond{font-size:.72rem;opacity:.7}
 .pick{margin-top:6px;font-weight:600}
 .dead{text-decoration:line-through;opacity:.65}
-.tag{font-size:.75rem;color:var(--mut)}
+.tag{font-size:.78rem;color:var(--muted)}
 .wrap{overflow-x:auto}
-
-.lbcard{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:transform .1s}
-.lbcard:active{transform:scale(.98)}
-.rank{width:26px;text-align:center;font-weight:800;color:var(--mut);flex:0 0 auto}
+.lbcard{display:flex;align-items:center;gap:12px;min-height:76px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px;cursor:pointer;transition:background-color .15s,border-color .15s}
+.lbcard:hover{background:#f8faf8;border-color:#aabbb0}
+.lbcard:focus-visible{outline:3px solid rgba(49,105,85,.35);outline-offset:2px}
+.rank{width:28px;text-align:center;font-weight:800;color:var(--muted);flex:0 0 auto}
 .rank.gold{color:var(--gold);font-size:1.2rem}
-.avatar{width:52px;height:52px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;color:#fff;border:2px solid rgba(255,255,255,.25)}
-.lbname{flex:1 1 auto;font-weight:700;font-size:1.02rem}
-.lbpts{font-weight:800;font-size:1.15rem;color:var(--gold)}
-.lbpts small{display:block;font-size:.62rem;font-weight:500;color:var(--mut);text-align:right}
-.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
-.tabbtn{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:700;cursor:pointer}
-.tabbtn.active{background:#8b5fd6;color:#fff;border-color:#8b5fd6}
+.avatar{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:#fff;border:2px solid rgba(0,0,0,.08)}
+.lbname{flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;overflow-wrap:anywhere}
+.lbpts{font-weight:800;font-size:1.1rem;color:var(--red);text-align:right;white-space:nowrap}
+.lbpts small{display:block;font-size:.65rem;font-weight:500;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 auto 18px;max-width:700px}
+.tabbtn{min-width:0;padding:8px 10px;border-radius:8px;background:var(--surface);color:var(--muted);font-size:.88rem;font-weight:700}
+.tabbtn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 .rules h3{margin:1.1em 0 .2em}
-.rules p{margin:.2em 0;color:var(--mut);font-size:.92rem}
+.rules p{margin:.2em 0;color:var(--muted);font-size:.92rem}
+.edition-select{max-width:240px;margin:0 auto 16px}
+.hall-year{margin:0 0 12px;color:var(--muted);font-size:.8rem;font-weight:750;text-transform:uppercase}
+.hall-winner{display:flex;align-items:center;gap:14px;padding:14px;background:#f8f5e9;border:1px solid #e6d9aa;border-radius:8px}
+.hall-crown{font-size:1.7rem;line-height:1}
+.hall-name{min-width:0;flex:1;font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;font-weight:700;overflow-wrap:anywhere}
+.hall-points{color:var(--gold);font-weight:800;white-space:nowrap}
+.podium{margin-top:10px}
+.podium-row{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.podium-row:last-child{border-bottom:0}
+.podium-rank{width:28px;color:var(--muted);font-weight:750;text-align:center;flex:0 0 auto}
+.podium-name{min-width:0;flex:1;overflow-wrap:anywhere}
+.podium-points{font-weight:700;white-space:nowrap}
+footer{max-width:760px;margin:30px auto 0!important;padding:16px 0 8px!important;color:var(--muted)!important;border-color:var(--line)!important}
+@media(min-width:700px){body{padding:30px 32px 18px}.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.lbcard{padding:13px 18px}}
+@media(max-width:360px){body{padding:16px 12px}.lbcard{gap:8px;padding:10px}.avatar{width:42px;height:42px}.hall-winner{gap:10px;padding:12px}}
 </style>
 </head>
 <body>
@@ -47,12 +64,13 @@ button.sec{background:transparent;color:var(--mut);border:1px solid var(--line);
 <div class="tagline">Classifica squadre</div>
 
 <div class="tabs">
-  <button class="tabbtn active" id="tabLB">Classifica</button>
-  <button class="tabbtn" id="tabSearch">🔍 Cerca</button>
-  <button class="tabbtn" id="tabRules">Regolamento</button>
+  <button class="tabbtn active" id="tabLB" type="button" aria-pressed="true">Classifica</button>
+  <button class="tabbtn" id="tabSearch" type="button" aria-pressed="false">Cerca</button>
+  <button class="tabbtn" id="tabRules" type="button" aria-pressed="false">Regolamento</button>
+  <button class="tabbtn" id="tabAlbo" type="button" aria-pressed="false">Albo d'oro</button>
 </div>
 
-<div class="row" style="max-width:220px;margin:0 auto 16px" id="editionWrap">
+<div class="edition-select" id="editionWrap">
   <select id="edition">
     <option value="2025">Edizione 2025/2026</option>
     <option value="2026">Edizione 2026/2027</option>
@@ -71,6 +89,8 @@ button.sec{background:transparent;color:var(--mut);border:1px solid var(--line);
 <div id="listView">
   <div id="lb"></div>
 </div>
+
+<div id="alboView" style="display:none"></div>
 
 <div id="searchView" class="box" style="display:none">
   <div class="row">
@@ -114,6 +134,7 @@ const ROLES=[
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
 let sb=null, teams=[];
+const ACTIVE_EDITION="2026";
 
 const pOf=(r,p)=>(!p||!p.dead||p.age===""||p.age==null)?0:Math.max(0,100-Number(p.age))*r.m;
 const tot=t=>ROLES.reduce((s,r)=>s+pOf(r,(t.picks||{})[r.k]),0);
@@ -141,6 +162,25 @@ function renderList(){
     </div>`;
   }).join("")
     :`<div class="box" style="text-align:center;color:var(--mut)">Nessuna squadra ancora.</div>`;
+}
+
+function renderAlbo(){
+  const editions=[...new Set(teams.map(t=>t.edition||"2025").filter(e=>Number(e)<Number(ACTIVE_EDITION)))]
+    .sort((a,b)=>Number(b)-Number(a));
+  if(!editions.length){
+    $("#alboView").innerHTML=`<div class="box" style="text-align:center;color:var(--mut)">L'albo d'oro si aggiornerà con i vincitori delle edizioni concluse.</div>`;
+    return;
+  }
+  $("#alboView").innerHTML=editions.map(edition=>{
+    const standings=teams.filter(t=>(t.edition||"2025")===edition).sort((a,b)=>tot(b)-tot(a));
+    const winner=standings[0];
+    const yearLabel=`${edition}/${Number(edition)+1}`;
+    return `<section class="box" aria-label="Edizione ${yearLabel}">
+      <h2 class="hall-year">Edizione ${yearLabel}</h2>
+      <div class="hall-winner"><span class="hall-crown" aria-hidden="true">♛</span><div class="hall-name">${esc(winner.name)}</div><div class="hall-points">${tot(winner)} pt</div></div>
+      ${standings.length>1?`<div class="podium">${standings.slice(1,3).map((team,index)=>`<div class="podium-row"><span class="podium-rank">${index+2}°</span><span class="podium-name">${esc(team.name)}</span><span class="podium-points">${tot(team)} pt</span></div>`).join("")}</div>`:""}
+    </section>`;
+  }).join("");
 }
 
 function renderDetail(id){
@@ -230,6 +270,7 @@ function showDetail(id){ openTeam=id; $("#listView").style.display="none"; $("#d
 
 function render(){
   renderList();
+  renderAlbo();
   if(openTeam) renderDetail(openTeam);
 }
 
@@ -271,13 +312,17 @@ function renderRules(){
 }
 
 function setTab(tab){
-  $("#tabLB").classList.toggle("active",tab==="lb");
-  $("#tabSearch").classList.toggle("active",tab==="search");
-  $("#tabRules").classList.toggle("active",tab==="rules");
+  const activeTabs={lb:"#tabLB",search:"#tabSearch",rules:"#tabRules",albo:"#tabAlbo"};
+  Object.entries(activeTabs).forEach(([key,selector])=>{
+    const active=tab===key;
+    $(selector).classList.toggle("active",active);
+    $(selector).setAttribute("aria-pressed",String(active));
+  });
   $("#editionWrap").style.display=tab==="lb"?"":"none";
-  $("#addBox").style.display=tab==="lb"&&currentEdition==="2026"?"":"none";
+  $("#addBox").style.display=tab==="lb"&&currentEdition===ACTIVE_EDITION?"":"none";
   $("#searchView").style.display=tab==="search"?"":"none";
   $("#rulesView").style.display=tab==="rules"?"":"none";
+  $("#alboView").style.display=tab==="albo"?"":"none";
   $("#detailView").style.display="none";
   if(tab==="lb"){ showList(); }
   else{ $("#listView").style.display="none"; openTeam=null; }
@@ -286,10 +331,11 @@ function setTab(tab){
 $("#tabLB").onclick=()=>setTab("lb");
 $("#tabSearch").onclick=()=>setTab("search");
 $("#tabRules").onclick=()=>setTab("rules");
+$("#tabAlbo").onclick=()=>setTab("albo");
 
 function applyEdition(){
   $("#edition").value=currentEdition;
-  $("#addBox").style.display=currentEdition==="2026"?"":"none";
+  $("#addBox").style.display=currentEdition===ACTIVE_EDITION?"":"none";
   render();
 }
 $("#edition").onchange=e=>{ currentEdition=e.target.value; localStorage.setItem("fm_edition",currentEdition); showList(); applyEdition(); };
