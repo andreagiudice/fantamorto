@@ -165,7 +165,6 @@ function isNameLocked(edition){
   return Date.now()>=new Date(startYear+1,0,7).getTime();
 }
 
-const COMPETITORS={};
 function hasResult(t){
   const score=t.picks?.__history?.score;
   return !editionOf(t).historical||(score!==undefined&&score!==null&&score!==""&&Number.isFinite(Number(score))&&Number(score)>=0)||editionOf(t).roles.some((r,index)=>personFor(t,r,index)?.name);
@@ -178,15 +177,10 @@ function hallStats(allTeams){
   const finished=allTeams.filter(t=>EDITIONS[t.edition||"2025"]&&Number(t.edition||"2025")<Number(ACTIVE_EDITION));
   const completed=finished.filter(hasResult);
   const pending=finished.length-completed.length;
-  const duplicates=new Map();
-  completed.forEach(t=>{const person=COMPETITORS[t.id]; if(person){const key=`${t.edition||"2025"}|${person.id}`; duplicates.set(key,(duplicates.get(key)||0)+1);}});
   const participants=new Map();
-  let unlinked=0, duplicate=false;
   const identity=t=>{
-    const person=COMPETITORS[t.id];
-    if(person&&duplicates.get(`${t.edition||"2025"}|${person.id}`)===1) return {id:`person:${person.id}`,name:person.name};
-    if(person) duplicate=true; else unlinked++;
-    return {id:`team:${t.id}`,name:t.name};
+    const name=t.name.trim().replace(/\s+/g," ");
+    return {id:name.toLocaleLowerCase("it"),name};
   };
   const teamData=completed.map(t=>{
     const person=identity(t), picks=editionOf(t).roles.map((r,index)=>personFor(t,r,index)).filter(Boolean);
@@ -202,7 +196,7 @@ function hallStats(allTeams){
   });
   const people=[...participants.values()];
   const youngest=teamData.flatMap(item=>item.picks.filter(p=>p.age!==""&&p.age!=null&&Number.isFinite(Number(p.age))&&Number(p.age)>=0).map(p=>({name:p.name,age:Number(p.age),team:item.team})));
-  return {teamData,people,youngest,unlinked,duplicate,pending};
+  return {teamData,people,youngest,pending};
 }
 
 function renderList(){
@@ -222,7 +216,7 @@ function renderList(){
 }
 
 function renderAlbo(){
-  const {teamData,people,youngest,unlinked,duplicate,pending}=hallStats(teams);
+  const {teamData,people,youngest,pending}=hallStats(teams);
   const medals=[...people].filter(p=>p.medals.some(Boolean)).sort((a,b)=>b.medals[0]-a.medals[0]||b.medals[1]-a.medals[1]||b.medals[2]-a.medals[2]||a.name.localeCompare(b.name,"it"));
   const points=[...people].sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,"it"));
   const best=(items,value,format,minimum=false)=>{
@@ -234,7 +228,7 @@ function renderAlbo(){
   const victimRecord=item=>`${esc(item.team.name)} · ${esc(editionOf(item.team).label)} <strong>${item.victims}</strong>`;
   const personRecord=(item,key,suffix)=>`${esc(item.name)} <strong>${item[key]}${suffix}</strong>`;
   const record=(label,content)=>`<div class="record-row"><span>${label}</span><div>${content}</div></div>`;
-  const incomplete=(unlinked?"Alcune squadre non sono ancora associate a un concorrente: i totali all-time possono essere incompleti. ":"")+(duplicate?"Sono presenti associazioni duplicate nella stessa edizione, mantenute separate. ":"")+(pending?"Le squadre storiche senza risultati o personaggi non sono ancora incluse. ":"");
+  const incomplete=pending?"Le squadre storiche senza risultati o personaggi non sono ancora incluse.":"";
   $("#alboView").innerHTML=`
     ${incomplete?`<p class="notice">${incomplete}</p>`:""}
     <section class="hall-section"><h2>Medagliere</h2><p class="tag">Edizioni concluse · ordinato per ori, argenti e bronzi</p>
