@@ -1,29 +1,3 @@
-I’ll map the repository structure and app behavior, then draft a README that matches what the project actually contains.
-
-Find files matching `*`
-
-Read , lines 1 to 220
-Completed with input: {
-  "path": "C:\\Users\\a.giudice\\fantamorto\\index.html",
-  "view_range": [
-    1,
-    220
-  ]
-}
-
-Read , lines 221 to 479
-Completed with input: {
-  "path": "C:\\Users\\a.giudice\\fantamorto\\index.html",
-  "view_range": [
-    221,
-    479
-  ]
-}
-
-## README consigliato
-
-Puoi usare questo contenuto come `README.md`:
-
 ```markdown
 # Fantamorto
 
