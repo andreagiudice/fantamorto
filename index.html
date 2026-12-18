@@ -190,8 +190,8 @@ function hallStats(allTeams){
     return {team:t,person,points:tot(t),victims:victims.length,picks:victims};
   });
   Object.keys(EDITIONS).filter(e=>Number(e)<Number(ACTIVE_EDITION)).forEach(edition=>{
-    standings(completed.filter(t=>(t.edition||"2025")===edition)).forEach(({team,rank})=>{
-      if(rank<=3){const data=teamData.find(item=>item.team===team); participants.get(data.person.id).medals[rank-1]++;}
+    standings(completed.filter(t=>(t.edition||"2025")===edition&&tot(t)>0)).forEach(({team,rank})=>{
+      if(rank<=3&&tot(team)>0){const data=teamData.find(item=>item.team===team); participants.get(data.person.id).medals[rank-1]++;}
     });
   });
   const people=[...participants.values()];
