@@ -430,7 +430,6 @@ function renderRules(){
   const edition=EDITIONS[currentEdition];
   $("#rulesView").innerHTML=`
     <h2 style="margin-top:0">Regolamento · ${edition.label}</h2>
-    <p>Regole provvisorie, in attesa di conferma per questa edizione.</p>
     <p>Ogni squadra schiera ${edition.roles.length} personaggi${currentEdition=== "2023"?" senza condizioni; tutte valgono allo stesso modo":"; uno per ruolo, con la relativa condizione e moltiplicatore"}.</p>
     <p><b>Punteggio:</b> quando un personaggio muore, la squadra guadagna ${edition.scoreText(edition.basePoints)}</p>
     ${edition.roles.map(r=>`<h3>${r.n} — ×${r.m}</h3><p>${r.c}</p>`).join("")}
