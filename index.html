@@ -256,7 +256,7 @@ function renderAlbo(){
         ${recordCard("Punteggio all-time","Punteggio All Time.png",allTimeScoreRecord.items,`${allTimeScoreRecord.record} pt`,[])}
         ${recordCard("Vittime","Vittime singola edizione.png",victimRecord.items.map(item=>({name:item.team.name})),victimRecord.record,[])}
         ${recordCard("Vittime all-time","Vittime All Time.png",allTimeVictimRecord.items,allTimeVictimRecord.record,[])}
-        ${recordCard("Vittima più giovane","Vittima più giovane.png",youngestRecord.items.map(item=>({name:item.name})),`${youngestRecord.record} anni`,[])}
+        ${recordCard("Vittima più giovane","Vittima più giovane.png",youngestRecord.items.map(item=>({name:item.team.name})),`${youngestRecord.record} anni`,youngestRecord.items.map(item=>item.name))}
         ${recordCard("Fedeltà","Fedeltà.png",[{name:"Ema"}],"3 volte",["Carlo Verdone"])}
         ${recordCard("Vittima lampo","Vittima più veloce.png",[{name:"Ele"}],"19 gennaio",["Valentino Garavani"])}
         ${recordCard("Vittima last minute","Vittima Last Minute.png",[{name:"Giag"}],"1 dicembre",["Nicola Pietrangeli"])}
