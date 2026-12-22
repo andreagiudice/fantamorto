@@ -31,14 +31,14 @@ button.sec{background:transparent;color:#fff;border:1px solid var(--line);font-w
 .avatar{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:#fff;border:2px solid rgba(255,255,255,.35)}
 .lbname{flex:1 1 auto;min-width:0;font-weight:700;font-size:1rem;overflow-wrap:anywhere}.lbpts{font-weight:800;font-size:1.1rem;color:#fff;text-align:right;white-space:nowrap}.lbpts small{display:block;font-size:.65rem;font-weight:500;color:var(--muted)}
 .rules h3{margin:1.1em 0 .2em}.rules p{margin:.2em 0;color:var(--muted);font-size:.92rem}.edition-select{max-width:310px;margin:0 auto 16px}.history-fields{margin-top:18px}.history-fields label{font-size:.8rem;color:var(--muted)}
-.hall-section{padding:8px 0 20px;border-bottom:1px solid var(--line)}.hall-section h2{margin-bottom:5px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.2);text-align:right}th:first-child,td:first-child,th[scope=row],.alltime thead th:nth-child(2){text-align:left}th[scope=row]{overflow-wrap:anywhere}.record-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:.9rem}.record-row>span{color:var(--muted)}.record-row>div{text-align:right;overflow-wrap:anywhere}.notice{padding:12px;border-left:3px solid var(--gold);background:#3d1c68;font-size:.85rem;line-height:1.5}
+.hall-section{margin-bottom:20px}.hall-section h2{margin:0 0 8px}.table-wrap{overflow-x:auto}.hall-section .box{margin-bottom:0}.hall-table{width:100%;border-collapse:collapse;font-size:.9rem}.hall-table th,.hall-table td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.2);text-align:right}.hall-table th:first-child,.hall-table td:first-child,.hall-table th[scope=row]{text-align:left}.hall-table th[scope=row]{overflow-wrap:anywhere}.records-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.record-card{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 14px}.record-title{margin:0 0 10px;font-family:Georgia,serif;font-size:1.02rem}.record-image{width:110px;height:110px;object-fit:contain;margin:0 auto 10px}.record-winner{font-weight:800;line-height:1.35;overflow-wrap:anywhere}.record-detail{color:var(--muted);font-size:.82rem;margin-top:4px}.notice{padding:12px;border-left:3px solid var(--gold);background:#3d1c68;font-size:.85rem;line-height:1.5}
 footer{max-width:940px;margin:30px auto 0!important;padding:16px 0 8px!important;color:var(--muted)!important;border-color:var(--line)!important}
-@media(max-width:480px){body{padding:0 12px 16px}.site-header{padding-top:16px;margin-bottom:20px}.brand{width:min(90%,290px);margin-bottom:16px}.tabs{grid-template-columns:minmax(58px,1fr) minmax(48px,.8fr) minmax(76px,1.25fr) minmax(64px,1fr);gap:0}.tabbtn{padding:8px 2px;font-size:.68rem}.lbcard{gap:8px;padding:10px}.avatar{width:42px;height:42px}.portrait{width:58px;height:72px;flex-basis:58px}.character{gap:8px}.character-controls .person-input{flex-basis:100%}.record-row{flex-wrap:wrap}.record-row>div{text-align:left}}
+@media(max-width:480px){body{padding:0 12px 16px}.site-header{padding-top:16px;margin-bottom:20px}.brand{width:min(90%,290px);margin-bottom:16px}.tabs{grid-template-columns:minmax(58px,1fr) minmax(48px,.8fr) minmax(76px,1.25fr) minmax(64px,1fr);gap:0}.tabbtn{padding:8px 2px;font-size:.68rem}.lbcard{gap:8px;padding:10px}.avatar{width:42px;height:42px}.portrait{width:58px;height:72px;flex-basis:58px}.character{gap:8px}.character-controls .person-input{flex-basis:100%}.records-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.record-card{padding:14px 8px}.record-image{width:86px;height:86px}.record-title{font-size:.92rem}}
 </style>
 </head>
 <body>
 <header class="site-header">
-<img class="brand" src="logo-fantamorto.jpeg" alt="Fantamorto">
+<img class="brand" src="Logo Fantamorto di Capodanno.png" alt="Fantamorto">
 <nav class="tabs" aria-label="Navigazione principale">
   <button class="tabbtn active" id="tabLB" type="button" aria-pressed="true">Classifica</button>
   <button class="tabbtn" id="tabSearch" type="button" aria-pressed="false">Cerca</button>
@@ -218,28 +218,49 @@ function renderList(){
 function renderAlbo(){
   const {teamData,people,youngest,pending}=hallStats(teams);
   const medals=[...people].filter(p=>p.medals.some(Boolean)).sort((a,b)=>b.medals[0]-a.medals[0]||b.medals[1]-a.medals[1]||b.medals[2]-a.medals[2]||a.name.localeCompare(b.name,"it"));
-  const points=[...people].sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,"it"));
-  const best=(items,value,format,minimum=false)=>{
-    if(!items.length) return "<span class='tag'>Non disponibile</span>";
+  const points=[...people].filter(p=>p.points>0).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name,"it"));
+  const best=(items,value,minimum=false)=>{
+    if(!items.length) return {items:[],record:"Non disponibile"};
     const extreme=Math[minimum?"min":"max"](...items.map(value));
-    return items.filter(item=>value(item)===extreme).map(format).join("<br>");
+    return {items:items.filter(item=>value(item)===extreme),record:extreme};
   };
-  const teamRecord=item=>`${esc(item.team.name)} · ${esc(editionOf(item.team).label)} <strong>${item.points} pt</strong>`;
-  const victimRecord=item=>`${esc(item.team.name)} · ${esc(editionOf(item.team).label)} <strong>${item.victims}</strong>`;
-  const personRecord=(item,key,suffix)=>`${esc(item.name)} <strong>${item[key]}${suffix}</strong>`;
-  const record=(label,content)=>`<div class="record-row"><span>${label}</span><div>${content}</div></div>`;
-  const incomplete=pending?"Le squadre storiche senza risultati o personaggi non sono ancora incluse.":"";
+  const scoreRecord=best(teamData,item=>item.points);
+  const allTimeScoreRecord=best(people,item=>item.points);
+  const victimRecord=best(teamData.filter(item=>item.victims),item=>item.victims);
+  const allTimeVictimRecord=best(people.filter(item=>item.victims),item=>item.victims);
+  const youngestRecord=best(youngest,item=>item.age,true);
+  const uniqueNames=items=>[...new Set(items.map(item=>item.name||item.team?.name).filter(Boolean))];
+  const recordCard=(title,image,winners,record,character)=>{
+    const names=uniqueNames(winners).map(esc).join(" • ");
+    const characterLine=character?[...new Set(character.filter(Boolean).map(c=>c.trim()))]:[];
+    return `<article class="box record-card">
+      <h3 class="record-title">${title}</h3>
+      <img class="record-image" src="${image}" alt="">
+      <div class="record-winner">${names||"Non disponibile"} • ${esc(record)}</div>
+      ${characterLine.length?`<div class="record-detail">con ${characterLine.map(esc).join(" • ")}</div>`:""}
+    </article>`;
+  };
   $("#alboView").innerHTML=`
-    ${incomplete?`<p class="notice">${incomplete}</p>`:""}
-    <section class="hall-section"><h2>Medagliere</h2><p class="tag">Edizioni concluse · ordinato per ori, argenti e bronzi</p>
-      <div class="table-wrap"><table><thead><tr><th>Concorrente</th><th aria-label="Ori">🥇</th><th aria-label="Argenti">🥈</th><th aria-label="Bronzi">🥉</th></tr></thead><tbody>${medals.length?medals.map(p=>`<tr><th scope="row">${esc(p.name)}</th>${p.medals.map(n=>`<td>${n}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="4">Nessun risultato disponibile.</td></tr>`}</tbody></table></div></section>
-    <section class="hall-section"><h2>Classifica all-time</h2><div class="table-wrap"><table class="alltime"><thead><tr><th>Pos.</th><th>Concorrente</th><th>Punti</th></tr></thead><tbody>${points.length?points.map(p=>`<tr><td>${points.findIndex(other=>other.points===p.points)+1}°</td><th scope="row">${esc(p.name)}</th><td>${p.points}</td></tr>`).join(""):`<tr><td colspan="3">Nessun risultato disponibile.</td></tr>`}</tbody></table></div></section>
-    <section class="hall-section"><h2>Record</h2><p class="tag">Vittime e relativi record si basano sui personaggi registrati e possono essere incompleti.</p>
-      ${record("Punteggio",best(teamData,item=>item.points,teamRecord))}
-      ${record("Punteggio all-time",best(people,item=>item.points,item=>personRecord(item,"points"," pt")))}
-      ${record("Vittime",best(teamData.filter(item=>item.victims),item=>item.victims,victimRecord))}
-      ${record("Vittime all-time",best(people.filter(item=>item.victims),item=>item.victims,item=>personRecord(item,"victims","")))}
-      ${record("Vittima più giovane",best(youngest,item=>item.age,item=>`${esc(item.name)} · ${esc(item.team.name)} · ${esc(editionOf(item.team).label)} <strong>${item.age} anni</strong>`,true))}
+    <section class="hall-section">
+      <h2>Medagliere</h2>
+      <div class="box"><div class="table-wrap"><table class="hall-table"><thead><tr><th>Concorrente</th><th aria-label="Ori">🥇</th><th aria-label="Argenti">🥈</th><th aria-label="Bronzi">🥉</th></tr></thead><tbody>${medals.length?medals.map(p=>`<tr><th scope="row">${esc(p.name)}</th>${p.medals.map(n=>`<td>${n}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="4">Nessun risultato disponibile.</td></tr>`}</tbody></table></div></div>
+    </section>
+    <section class="hall-section">
+      <h2>Classifica all-time</h2>
+      <div class="box"><div class="table-wrap"><table class="hall-table"><thead><tr><th>Pos.</th><th>Concorrente</th><th>Punti</th></tr></thead><tbody>${points.length?points.map((p,index)=>`<tr><td>${index+1}°</td><th scope="row">${esc(p.name)}</th><td>${p.points}</td></tr>`).join(""):`<tr><td colspan="3">Nessun risultato disponibile.</td></tr>`}</tbody></table></div></div>
+    </section>
+    <section class="hall-section">
+      <h2>Record</h2>
+      <div class="records-grid">
+        ${recordCard("Punteggio","Punteggio singola edizione.png",scoreRecord.items.map(item=>({name:item.team.name})),`${scoreRecord.record} pt`,[])}
+        ${recordCard("Punteggio all-time","Punteggio All Time.png",allTimeScoreRecord.items,`${allTimeScoreRecord.record} pt`,[])}
+        ${recordCard("Vittime","Vittime singola edizione.png",victimRecord.items.map(item=>({name:item.team.name})),victimRecord.record,[])}
+        ${recordCard("Vittime all-time","Vittime All Time.png",allTimeVictimRecord.items,allTimeVictimRecord.record,[])}
+        ${recordCard("Vittima più giovane","Vittima più giovane.png",youngestRecord.items.map(item=>({name:item.name})),`${youngestRecord.record} anni`,[])}
+        ${recordCard("Fedeltà","Fedeltà.png",[{name:"Ema"}],"3 volte",["Carlo Verdone"])}
+        ${recordCard("Vittima lampo","Vittima più veloce.png",[{name:"Ele"}],"19 gennaio",["Valentino Garavani"])}
+        ${recordCard("Vittima last minute","Vittima Last Minute.png",[{name:"Giag"}],"1 dicembre",["Nicola Pietrangeli"])}
+      </div>
     </section>`;
 }
 
@@ -479,7 +500,7 @@ try{
   sb.channel("teams-live").on("postgres_changes",{event:"*",schema:"public",table:"teams"},load).subscribe();
 }catch(e){ showError("Supabase non configurato: controlla URL e chiave."); }
 </script>
-<footer style="text-align:center;margin-top:32px;padding:16px 0 8px;color:var(--mut);font-size:.75rem;line-height:1.6;border-top:1px solid var(--line)">
+<footer style="text-align:center;margin-top:32px;padding:16px 0 8px;color:var(--muted);font-size:.75rem;line-height:1.6;border-top:1px solid var(--line)">
   Fantamorto · Regole a cura di Emanuele & Marco<br>
   App creata dal Giaguaro<br>
   💀
